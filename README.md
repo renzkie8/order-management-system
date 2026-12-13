@@ -1,35 +1,49 @@
 # Order Management System
 
-Flask and MySQL order-management group project with admin and customer workflows.
+## Problem
 
-**Portfolio:** [Carl Renz Colico](https://github.com/renzkie8) · **Year / Section:** Year 2 — BSCS 2-A
+Order processing can leave product stock and order status in separate records. This coursework app brings the catalog, customer profiles, and order lifecycle into one Flask application backed by MySQL.
 
-## Methodology
+[YouTube demo](https://youtu.be/TemlVesiu04) · [Project documentation](Documentation/IM_FP_DOCUMENTATION.pdf) · [Database schema](database/schema.sql)
 
-Use server-rendered templates, SQLAlchemy models and role-based login to manage products, customers and orders.
+## Features
 
-## Results and limitations
+- **Customers** can register, edit their profile, add products to a session cart, check out, and view their order history.
+- **Administrators** can manage products and product images, maintain customer records, and move orders through preparation, delivery, and completion.
+- **Order checkout** creates order line items and deducts quantities from stock. The application uses role-specific dashboards and Flask-Login sessions.
 
-Source, templates, product assets and schema structure are preserved. Account records, password hashes, private environment settings and bundled virtual environments are excluded. Credentials are read from environment variables in the publication copy.
+## Stack
 
-This upload documents the supplied submission. Experiments, model training, graphical interfaces and external services were not fully rerun during portfolio preparation. See VALIDATION.md for checks actually performed.
+Python, Flask, Flask-Login, Jinja templates with Bootstrap, and MySQL via PyMySQL and SQLAlchemy. Flask-Migrate and the models share one SQLAlchemy instance. See the [app and routes](source_code/app.py) and the [entity-relationship diagram](Documentation/erd.jpg).
 
-## Getting started
+## Clean Setup Guide
 
-Install the original requirements in a compatible virtual environment; the app also imports Flask-Migrate, which is missing from the original requirements. Configure MySQL, copy source_code/.env.example to source_code/.env and fill in local values. Run the app from source_code. `init_db.py` drops existing tables: use it only against a new disposable coursework database. Original package-version and duplicate SQLAlchemy-initialization issues may need repair before execution.
+1. Set up the Python environment from the repository root. The example uses PowerShell.
 
-## Contents
+   ```powershell
+   git clone https://github.com/renzkie8/order-management-system.git
+   cd order-management-system
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
 
-See [FILES.md](FILES.md) for the file inventory and [DATA.md](DATA.md) for inputs and exclusions. Original documentation, when supplied, follows below. Nonidentical drafts remain identifiable by their original names or a `variant` suffix.
+2. Start MySQL and create a new, empty database named `cccs105` for the demo. The local MySQL user in `DATABASE_URL` needs permission to create and use tables in this database.
+3. Copy the environment template and edit the resulting `source_code/.env`. Set `DATABASE_URL`, choose a random `SECRET_KEY`, and set a local `ADMIN_PASSWORD`.
 
-## Provenance and credits
+   ```powershell
+   Copy-Item source_code/.env.example source_code/.env
+   ```
 
-Group submission by Bacsain, Colico and Tercero, as identified by the source archive.
+4. Initialize the disposable database. The initializer drops and recreates the app tables and seeds the `admin` account with `ADMIN_PASSWORD`.
 
-Source submissions: `G5_BACSAIN_COLICO_TERCERO_FP_IM_CCCS_105.zip`
+   ```powershell
+   cd source_code
+   ..\.venv\Scripts\python.exe init_db.py
+   ..\.venv\Scripts\python.exe -m flask run
+   ```
 
-No new blanket license is applied to third-party assets, datasets, course templates or collaborative work. Existing notices remain applicable.
+5. Open [the local app](http://127.0.0.1:5000/) and sign in as `admin` with the password from `.env`.
 
-## Topics
+## Coursework, Credits & Validation
 
-python, flask, mysql, sqlalchemy, order-management, group-project
+Bacsain, Colico, and Tercero submitted this Group 5 project for CCCS 105 (Information Management System 1), BSCS 2-A. The portfolio copy came from `G5_BACSAIN_COLICO_TERCERO_FP_IM_CCCS_105.zip` and excludes account records, password hashes, private environment settings, and bundled virtual environments. See the [portfolio audit](VALIDATION.md), [file inventory](FILES.md), and [data and publishing notes](DATA.md). Original notices apply to collaborative work and third-party assets.
